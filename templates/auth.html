@@ -1,0 +1,27 @@
+{{define "login"}}
+{{template "top" .}}
+<section class="small">
+<h1>Вход</h1>
+<form method="post" action="/login">
+  <label>Имя <input name="username" required autocomplete="username"></label>
+  <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
+  <button>Войти</button>
+</form>
+<p><a href="/register">Создать аккаунт</a></p>
+</section>
+{{template "bottom"}}
+{{end}}
+
+{{define "register"}}
+{{template "top" .}}
+<section class="small">
+<h1>Регистрация</h1>
+<form method="post" action="/register">
+  <label>Имя <input name="username" maxlength="32" autocomplete="username" required></label>
+  <label>Пароль <input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+  <p>Пароль от 8 символов, максимум 72 байта.</p>
+  <button>Создать аккаунт</button>
+</form>
+</section>
+{{template "bottom"}}
+{{end}}

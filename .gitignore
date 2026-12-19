@@ -1,0 +1,7 @@
+.idea/
+.local/
+*.exe
+*.log
+.env*
+*.test
+*.out

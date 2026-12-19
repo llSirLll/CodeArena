@@ -1,0 +1,27 @@
+{{define "profile"}}
+{{template "top" .}}
+<h1>{{.Me.Name}}</h1>
+<section>
+<h2>{{rank .Me.Rating}} · {{.Me.Rating}} баллов</h2>
+<p>Решено {{.Solved}} · Попыток {{.Total}} · Точность {{.Accuracy}}%</p>
+</section>
+<h2>История ответов</h2>
+<table>
+<tr><th>Дата</th><th>Задание</th><th>Ответ</th><th>Баллы</th></tr>
+{{range .History}}
+<tr><td>{{.Date}}</td><td>{{.Title}}</td><td>{{.Response}}</td><td>{{printf "%+d" .Points}}</td></tr>
+{{else}}<tr><td colspan="4">Здесь появятся твои ответы. <a href="/">Выбрать задание</a></td></tr>{{end}}
+</table>
+{{template "bottom"}}
+{{end}}
+
+{{define "leaders"}}
+{{template "top" .}}
+<h1>Рейтинг игроков</h1>
+<p>Здесь собраны активные пользователи. Администраторы в рейтинге не участвуют.</p>
+<table>
+<tr><th>Игрок</th><th>Ранг</th><th>Баллы</th></tr>
+{{range .Users}}<tr><td>{{.Name}}</td><td>{{rank .Rating}}</td><td>{{.Rating}}</td></tr>{{end}}
+</table>
+{{template "bottom"}}
+{{end}}

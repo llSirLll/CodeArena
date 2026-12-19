@@ -1,0 +1,34 @@
+{{define "top"}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeArena · Практика IT</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">Code<span>Arena</span></a>
+  <a href="/">Задания</a>
+  <a href="/leaders">Рейтинг</a>
+  {{if .Me.ID}}
+    {{if eq .Me.Role "admin"}}<a href="/admin">Управление</a>{{end}}
+    <a href="/profile">{{.Me.Name}} · {{.Me.Rating}}</a>
+    <form method="post" action="/logout"><button class="light">Выйти</button></form>
+  {{else}}
+    <a href="/login">Войти</a>
+    <a href="/register">Регистрация</a>
+  {{end}}
+</nav>
+<main>
+{{if .Message}}<p class="notice">{{.Message}}</p>{{end}}
+{{end}}
+
+{{define "bottom"}}</main></body></html>{{end}}
+
+{{define "levels"}}
+<option value="1" {{if eq . 1}}selected{{end}}>1 · Лёгкий</option>
+<option value="2" {{if eq . 2}}selected{{end}}>2 · Средний</option>
+<option value="3" {{if eq . 3}}selected{{end}}>3 · Сложный</option>
+{{end}}

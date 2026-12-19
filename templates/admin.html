@@ -1,0 +1,63 @@
+{{define "admin"}}
+{{template "top" .}}
+<h1>Управление</h1>
+<p>Аккаунтов {{len .Users}} · Заданий {{len .Tasks}} · Попыток {{.Total}} · Верных ответов {{.Solved}}</p>
+<section>
+<h2>{{if .Category.ID}}Изменить категорию{{else}}Новая категория{{end}}</h2>
+<form class="row" method="post" action="/admin/category">
+  <input type="hidden" name="id" value="{{.Category.ID}}">
+  <input name="name" aria-label="Категория" placeholder="Название" value="{{.Category.Name}}" maxlength="60" required>
+  <button>Сохранить</button> {{if .Category.ID}}<a href="/admin">Отмена</a>{{end}}
+</form>
+{{range .Categories}}
+<div class="row"><a href="/admin?category={{.ID}}">{{.Name}}</a>
+{{template "deleteCategory" .}}</div>
+{{end}}
+</section>
+
+<section id="editor">
+<h2>{{if .Task.ID}}Изменить задание{{else}}Новое задание{{end}}</h2>
+<form method="post" action="/admin/task">
+  <input type="hidden" name="id" value="{{.Task.ID}}">
+  <label>Название <input name="title" value="{{.Task.Title}}" maxlength="100" required></label>
+  <div class="row">
+    <select name="category" aria-label="Категория" required>
+      {{range .Categories}}<option value="{{.ID}}" {{if eq .ID $.Task.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}
+    </select>
+    <select name="level" aria-label="Уровень">{{template "levels" .Task.Level}}</select>
+    <select name="kind" aria-label="Формат">
+      <option value="short">Короткий ответ</option>
+      <option value="test" {{if eq .Task.Kind "test"}}selected{{end}}>Тест</option>
+      <option value="code" {{if eq .Task.Kind "code"}}selected{{end}}>Чтение кода</option>
+    </select>
+  </div>
+  <label>Условие и код <textarea name="question" rows="5" required>{{.Task.Question}}</textarea></label>
+  <label>Варианты для теста, по одному на строку <textarea name="options" rows="3">{{.Task.Options}}</textarea></label>
+  <label>Правильный ответ <input name="answer" value="{{.Task.Answer}}" maxlength="200" required></label>
+  <button>Сохранить задание</button> {{if .Task.ID}}<a href="/admin">Отмена</a>{{end}}
+</form>
+</section>
+
+<h2>Все задания</h2>
+<p>Нажми на название, чтобы изменить задание или категорию.</p>
+<table>
+{{range .Tasks}}
+<tr><td>{{.Category}}</td><td><a href="/admin?task={{.ID}}#editor">{{.Title}}</a></td>
+<td><details><summary>Удалить</summary><form method="post" action="/admin/delete/task/{{.ID}}"><button>Подтвердить</button></form></details></td></tr>
+{{end}}
+</table>
+<h2>Аккаунты</h2>
+<table>
+{{range .Users}}
+<tr><td>{{.Name}}</td><td>{{.Rating}}</td><td>{{if eq .Role "admin"}}Администратор{{else}}
+<form method="post" action="/admin/block/{{.ID}}">
+  <button class="light">{{if .Blocked}}Разблокировать{{else}}Заблокировать{{end}}</button>
+</form>{{end}}</td></tr>
+{{end}}
+</table>
+{{template "bottom"}}
+{{end}}
+
+{{define "deleteCategory"}}
+<details><summary>Удалить</summary><form method="post" action="/admin/delete/category/{{.ID}}"><button>Подтвердить</button></form></details>
+{{end}}

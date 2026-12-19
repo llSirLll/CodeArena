@@ -1,0 +1,51 @@
+{{define "catalog"}}
+{{template "top" .}}
+<h1>Задания</h1>
+<p>Выбери тему и уровень. За верный ответ получишь от 50 до 100 баллов, за ошибку потеряешь от 10 до 30.</p>
+<form class="row" method="get" action="/">
+  <select name="category" aria-label="Тема">
+    <option value="0">Все темы</option>
+    {{range .Categories}}<option value="{{.ID}}" {{if eq .ID $.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}
+  </select>
+  <select name="level" aria-label="Сложность">
+    <option value="0">Все уровни</option>
+    {{template "levels" .Level}}
+  </select>
+  <button>Показать</button> <a href="/">Сбросить</a>
+</form>
+{{if not .Me.ID}}<p><a href="/login">Войди</a>, чтобы решать задачи и сохранять результаты.</p>{{end}}
+{{range .Tasks}}
+<article class="row">
+  <div><small>{{.Category}} · {{.Format}} · Уровень {{.Level}}</small>
+  <h2><a href="/task/{{.ID}}">{{.Title}}</a></h2></div>
+  {{if .Solved}}<span>Решено ✓</span>{{else}}<a href="/task/{{.ID}}">Открыть →</a>{{end}}
+</article>
+{{else}}<p>По этим фильтрам заданий пока нет.</p>{{end}}
+{{template "bottom"}}
+{{end}}
+
+{{define "task"}}
+{{template "top" .}}
+<a href="/">← Все задания</a>
+{{with .Task}}
+<section>
+<small>{{.Category}} · {{.Format}} · Уровень {{.Level}}</small>
+<h1>{{.Title}}</h1>
+<pre>{{.Question}}</pre>
+{{if .Solved}}
+<p>Задание решено. Баллы уже начислены.</p>
+<a href="/profile">Мои результаты</a>
+{{else}}
+<form method="post" action="/task/{{.ID}}">
+  {{if eq .Kind "test"}}
+    {{range .Choices}}<label><input type="radio" name="answer" value="{{.}}" required> {{.}}</label>{{end}}
+  {{else}}
+    <label>Твой ответ <input name="answer" maxlength="200" required autocomplete="off"></label>
+  {{end}}
+  <button>Проверить</button>
+</form>
+{{end}}
+</section>
+{{end}}
+{{template "bottom"}}
+{{end}}
